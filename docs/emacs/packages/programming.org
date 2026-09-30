@@ -614,18 +614,44 @@ Markdown.
 #+end_src
 
 *** Nix
+This mode allows me to edit [[https://nixos.org/][Nix files]], both for my NixOS configuration
+and for my development enviroments.
 #+begin_src emacs-lisp
 (use-package nix-mode
   :straight (:build t)
   :defer t)
 #+end_src
 
+But let’s be honest, =nix-ts-mode= offers better syntax highlighting.
 #+begin_src emacs-lisp
 (use-package nix-ts-mode
   :mode "\\.nix\\'"
   :straight (:build t)
   :hook (nix-ts-mode . lsp-deferred)
   :config (add-to-list 'major-mode-remap-alist '((nix-mode . nix-ts-mode))))
+#+end_src
+
+Finally, I sometimes want to automatically format my Nix files, but
+only in specific projects, which are defined like so.
+#+begin_src emacs-lisp
+(defvar my/nix-projects-to-format '("~/.dotfiles"))
+#+end_src
+
+Now, to format my Nix files on save in my selected projects, I can
+simply call this function on the =after-save-hook=.
+#+begin_src emacs-lisp
+(defun my/format-nix-dotfiles-on-save ()
+  "Format the current buffer on save with \\`nix fmt\\' for Nix files in dotfiles."
+  (interactive)
+  (let ((file (buffer-file-name (current-buffer)))
+        (current-project (cdr (or (project-current) (cons nil "/not/in/a/project")))))
+    (when (and file
+               (eq major-mode 'nix-ts-mode)
+               (any (lambda (project) (f-same-p project current-project))
+                    my/nix-projects-to-format))
+      (shell-command (concat "nix fmt " file) "*nix-fmt::output*" "*nix-fmt::stderr*"))))
+
+(add-hook 'after-save-hook #'my/format-nix-dotfiles-on-save)
 #+end_src
 
 *** Nginx
