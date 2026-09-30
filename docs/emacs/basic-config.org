@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/basic-config.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Basic Configuration
 ** Early Init
 :PROPERTIES:
@@ -15,6 +19,8 @@ Emacs. This is where I put some options in order to disable as quickly
 as possible some built-in features of Emacs before they can be even
 loaded, speeding Emacs up a bit.
 #+begin_src emacs-lisp :mkdirp yes
+;; -*- lexical-binding: t -*-
+
 (setq package-enable-at-startup nil
       inhibit-startup-message   t
       frame-resize-pixelwise    t  ; fine resize

@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/misc.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Misc
 ** ArchWiki pages
 A small package I’ve written allows the user to view Arch Linux pages

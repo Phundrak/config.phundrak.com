@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/keybinding-managers.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Keybinding Managers
 ** Which-key
 Which key is, I think, one of my favorite quality of life package.

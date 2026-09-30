@@ -1,8 +1,12 @@
 #+title: Emacs Configuration
 #+setupfile: ../headers
-#+property: header-args:emacs-lisp  :mkdirp yes :lexical t :exports code
+#+property: header-args:emacs-lisp+  :mkdirp yes :lexical t :exports code
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/init.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
+
+#+begin_src emacs-lisp :exports none
+;;; -*- lexical-binding: t -*-
+#+end_src
 
 * Emacs Configuration
 

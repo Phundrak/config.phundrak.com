@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/programming.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Programming
 ** Tools
 *** Nix environments

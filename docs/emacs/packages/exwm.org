@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle no
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * EXWM (Deprecated)
 #+html: ::: warning
 This configuration of EXWM is no longer maintained and was deprecated

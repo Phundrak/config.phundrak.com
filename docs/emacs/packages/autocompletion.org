@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/autocompletion.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Autocompletion
 ** Code Autocompletion
 Company is, in my opinion, the best autocompleting engine for Emacs,

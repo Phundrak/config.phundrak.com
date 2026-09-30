@@ -4,6 +4,10 @@
 #+property: header-args:emacs-lisp+ :tangle ~/.config/emacs/lisp/org.el
 #+property: header-args:emacs-lisp+ :mkdirp yes :noweb no-export
 
+#+begin_src emacs-lisp :exports none
+;; -*- lexical-binding: t -*-
+#+end_src
+
 * Org-mode
 #+name: general-keybindings-gen
 #+header: :tangle no :exports none :results value :cache yes
@@ -272,6 +276,30 @@ client. Even better if it can work inside org-mode!
   :after (org ob)
   :init
   (add-to-list 'org-babel-load-languages '(restclient . t)))
+#+end_src
+
+*** Lexical Binding in all EmacsLisp Source Files
+This function adds a header in tangled Elisp files which enables
+lexical binding. First, let’s declare the function (adapted from [[https://emacs.stackexchange.com/a/84607][this
+StackOverflow comment]] and its replies) that adds the header to an
+Elisp file.
+
+#+begin_src emacs-lisp
+(defun my/ensure-lexical-binding-cookie ()
+  "Add a lexical binding tag to an `org-mode' tangles Elisp file."
+  (when (derived-mode-p 'emacs-lisp-mode)
+    (goto-char (point-min))
+    (insert ";; ... -*- lexical-binding: t -*-\n\n")
+    (let ((inhibit-message t))
+      (basic-save-buffer)
+      (kill-buffer)
+      nil)))
+#+end_src
+
+Now, we can add it to the post-tangle hook:
+
+#+begin_src emacs-lisp
+;; (add-hook 'org-babel-post-tangle-hook #'my/ensure-lexical-binding-cookie)
 #+end_src
 
 ** Behavior
