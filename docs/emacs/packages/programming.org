@@ -189,6 +189,8 @@ awesome!
   ;; ;; Vue configuration
   (lsp-vetur-emmet "always")
   (lsp-vetur-format-default-formatter-html "prettier")
+  ;; Tailwind CSS
+  (lsp-tailwindcss-rustywind-command "rustywind")
   :config
   (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]coverage\\'")
   (lsp-register-client
@@ -1444,16 +1446,6 @@ activate when I open ~.less~ files by default. Let’s fix that.
    :keymaps 'less-css-mode-map
    :packages 'lsp-mode
    "l"  '(:keymap lsp-command-map :which-key "lsp")))
-#+end_src
-
-I also use from time to time TailwindCSS. Let’s add its LSP
-configuration.
-#+begin_src emacs-lisp
-(use-package lsp-tailwindcss
-  :defer t
-  :after lsp
-  :init (setq lsp-tailwindcss-add-on-mode t)
-  :straight (:type git :host github :repo "merrickluo/lsp-tailwindcss"))
 #+end_src
 
 **** Javascript
