@@ -183,10 +183,9 @@ awesome!
   (lsp-enable-indentation nil)
   ;; Bash
   (lsp-bash-highlight-parsing-errors t)
-  ;; Nix
   ;; Rust
   (lsp-rust-analyzer-server-display-inlay-hints t)
-  ;; ;; Vue configuration
+  ;; Vue configuration
   (lsp-vetur-emmet "always")
   (lsp-vetur-format-default-formatter-html "prettier")
   ;; Tailwind CSS
