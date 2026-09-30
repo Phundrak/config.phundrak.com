@@ -513,9 +513,14 @@ keybinds for =vc.el=. ethey are all prefixed by =v=.
 #+name: keybindings-vc
 | Key | Function              | Description | Package |
 |-----+-----------------------+-------------+---------|
-| a   | vc-annotate           |             | vc      |
-| r   | vc-revset             |             | vc      |
 |     |                       | VCS         |         |
+| a   | vc-annotate           | annotate    | vc      |
+| c   | vc-clone              | clone       | vc      |
+| d   | vc-diff               | diff        | vc      |
+| D   | vc-root-diff          | root diff   | vc      |
+| l   | vc-print-root-log     | logs        | vc      |
+| L   | vc-print-log          | long logs   | vc      |
+| n   | vc-next-action        | next action | vc      |
 | j   |                       | jujutsu     |         |
 | ja  | vc-jj-abandon-change  | abandon     | vc-jj   |
 | jb  |                       | bookmarks   |         |
