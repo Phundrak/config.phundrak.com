@@ -246,6 +246,18 @@ Moreover, inside Emacs?
   :defer t)
 #+end_src
 
+** Sops
+#+begin_src emacs-lisp
+(use-package sops
+  :defer t
+  :straight (sops :type git
+                  :host github
+                  :repo "djgoku/sops"
+                  :build t)
+  :init
+  (global-sops-mode 1))
+#+end_src
+
 ** quick-find-files
 This package is a small utility package I’ve written in order to
 quickly find files across my filesystem.
